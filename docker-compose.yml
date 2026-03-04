@@ -1,17 +1,52 @@
+# services:
+#   db:
+#     image: postgres:14.22-alpine3.22
+#     restart: always
+#     environment:
+#       POSTGRES_USER: ${POSTGRES_USER}
+#       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+#       POSTGRES_DB: ${POSTGRES_DB}
+#     volumes:
+#     - postgres-data:/var/lib/postgresql/data  
+
+#   backend:
+#     build: ./
+#     image: todo_app
+#     environment:
+#       ACCESS_TOKEN_KEY: ${ACCESS_TOKEN_KEY}
+#       REFRESH_TOKEN_KEY: ${REFRESH_TOKEN_KEY}
+#       ADMIN_KEY: ${ADMIN_KEY}
+#       POSTGRES_USER: ${POSTGRES_USER}
+#       POSTGRES_DB: ${POSTGRES_DB}
+#       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+#       POSTGRES_HOST: db
+#     depends_on:
+#       - db
+#     ports:
+#       - "3000:3000"
+
+# networks:
+#   default:
+#     name: my-todo-app-net
+# volumes:
+#    postgres-data:    
+
 services:
   db:
-    image: postgres:14.22-alpine3.22
-    restart: always
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-    volumes:
-    - postgres-data:/var/lib/postgresql/data  
+     image: postgres:18-alpine
+     container_name: postgres_db
+     restart: always
+     environment:
+       POSTGRES_USER: ${POSTGRES_USER}
+       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+       POSTGRES_DB: ${POSTGRES_DB}
+     volumes:
+         - pgdata:/var/lib/postgresql/data
 
   backend:
     build: ./
-    image: todo_app
+    image: tanishka19052005/todo_app:01
+    restart: always
     environment:
       ACCESS_TOKEN_KEY: ${ACCESS_TOKEN_KEY}
       REFRESH_TOKEN_KEY: ${REFRESH_TOKEN_KEY}
@@ -21,12 +56,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_HOST: db
     depends_on:
-      - db
+       - db
     ports:
-      - "3000:3000"
-
-networks:
-  default:
-    name: my-todo-app-net
+      - "7000:3000"   
 volumes:
-   postgres-data:    
+    pgdata:                  
